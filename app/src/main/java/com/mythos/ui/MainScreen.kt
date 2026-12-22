@@ -1,9 +1,13 @@
 package com.mythos.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mythos.data.EnglishLearnRepository
 import com.mythos.data.Lesson
@@ -27,23 +31,23 @@ fun MainScreen(repository: EnglishLearnRepository) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(120.dp)
-                .background(MaterialTheme.colors.surface),
+                .background(MaterialTheme.colorScheme.surface),
             contentAlignment = Alignment.CenterStart
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
                 verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Start
+                horizontalAlignment = Alignment.Start
             ) {
                 Text(
                     text = "EnglishLearn",
-                    style = MaterialTheme.typography.h5,
+                    style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "Belajar Bahasa Inggris",
-                    style = MaterialTheme.typography.body2,
-                    color = MaterialTheme.colors.onSurfaceVariant
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -72,9 +76,9 @@ fun MainScreen(repository: EnglishLearnRepository) {
 @Composable
 fun TabButton(text: String, selected: Boolean, onClick: () -> Unit) {
     val colors = if (selected) {
-        MaterialTheme.colors.primary
+        MaterialTheme.colorScheme.primary
     } else {
-        MaterialTheme.colors.onSurface
+        MaterialTheme.colorScheme.onSurface
     }
     TextButton(
         onClick = onClick,
@@ -82,9 +86,8 @@ fun TabButton(text: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(
             text = text,
-            style = MaterialTheme.typography.button,
-            color = colors,
-            modifier = Modifier.weight(1f)
+            style = MaterialTheme.typography.labelLarge,
+            color = colors
         )
     }
 }
@@ -97,7 +100,7 @@ fun FlashcardScreen(repository: EnglishLearnRepository) {
     if (dueList.isEmpty()) {
         Text(
             text = "Semua kosakata sudah diuji hari ini!\nLakukan review besok lagi.",
-            style = MaterialTheme.typography.body1
+            style = MaterialTheme.typography.bodyMedium
         )
         return
     }
@@ -112,13 +115,13 @@ fun FlashcardScreen(repository: EnglishLearnRepository) {
     ) {
         Text(
             text = current.english,
-            style = MaterialTheme.typography.h4,
+            style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 8.dp)
         )
         Text(
             text = current.indonesian,
-            style = MaterialTheme.typography.h6,
+            style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.padding(bottom = 24.dp)
         )
 
@@ -126,7 +129,7 @@ fun FlashcardScreen(repository: EnglishLearnRepository) {
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Spacer(weight = 1f)
+            Spacer(modifier = Modifier.weight(1f))
             OutlinedButton(
                 onClick = {
                     repository.addSession(StudySession(
@@ -140,7 +143,7 @@ fun FlashcardScreen(repository: EnglishLearnRepository) {
                 },
                 content = { Text("Benar") }
             )
-            Spacer(weight = 1f)
+            Spacer(modifier = Modifier.weight(1f))
             OutlinedButton(
                 onClick = {
                     repository.addSession(StudySession(
@@ -154,7 +157,7 @@ fun FlashcardScreen(repository: EnglishLearnRepository) {
                 },
                 content = { Text("Salah") }
             )
-            Spacer(weight = 1f)
+            Spacer(modifier = Modifier.weight(1f))
         }
     }
 }
@@ -171,7 +174,7 @@ fun LessonsScreen(repository: EnglishLearnRepository) {
 
     Column(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.SpacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
             text = "Pelajaran Saya",
@@ -196,7 +199,7 @@ fun LessonsScreen(repository: EnglishLearnRepository) {
                     Text(
                         text = lesson.description,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colors.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     OutlinedButton(
                         onClick = { repository.completeLesson(lesson.id) },
@@ -214,7 +217,7 @@ fun LessonsScreen(repository: EnglishLearnRepository) {
 fun ProgressScreen(progress: UserProgress) {
     Column(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.SpacedBy(24.dp),
+        verticalArrangement = Arrangement.spacedBy(24.dp),
         horizontalAlignment = Alignment.CenterStart
     ) {
         Text(
@@ -241,7 +244,7 @@ fun ProgressScreen(progress: UserProgress) {
                 Text(
                     text = label + ":",
                     style = MaterialTheme.typography.bodyMedium,
-                    width = 120.dp
+                    modifier = Modifier.width(120.dp)
                 )
                 Text(
                     text = value.toString(),
@@ -250,7 +253,7 @@ fun ProgressScreen(progress: UserProgress) {
             }
         }
 
-        Spacer(weight = 1f)
+        Spacer(modifier = Modifier.weight(1f))
 
         OutlinedButton(
             onClick = {},
