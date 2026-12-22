@@ -2,10 +2,8 @@ package com.mythos.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import kotlinx.serialization.Serializable
 
 @Entity(tableName = "vocabulary")
-@Serializable
 data class Vocabulary(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val english: String,
@@ -23,7 +21,6 @@ data class Vocabulary(
 )
 
 @Entity(tableName = "lessons")
-@Serializable
 data class Lesson(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val title: String,
@@ -36,7 +33,6 @@ data class Lesson(
 )
 
 @Entity(tableName = "user_progress")
-@Serializable
 data class UserProgress(
     @PrimaryKey val id: Int = 1,
     val totalWordsLearned: Int = 0,
@@ -50,7 +46,6 @@ data class UserProgress(
 )
 
 @Entity(tableName = "study_sessions")
-@Serializable
 data class StudySession(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val date: Long,

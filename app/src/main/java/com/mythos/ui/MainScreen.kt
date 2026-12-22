@@ -161,7 +161,7 @@ fun FlashcardScreen(repository: EnglishLearnRepository) {
 
 @Composable
 fun LessonsScreen(repository: EnglishLearnRepository) {
-    val lessons = repository.allLessons.value ?: emptyList()
+    val lessons by repository.allLessons.collectAsState(emptyList())
 
     if (lessons.isEmpty()) {
         Text(text = "Belum ada pelajaran. Tambahkan vocab terlebih dahulu.")

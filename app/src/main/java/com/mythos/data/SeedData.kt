@@ -1,8 +1,5 @@
 package com.mythos.data
 
-import kotlinx.serialization.Serializable
-
-@Serializable
 data class SeedVocabulary(
     val english: String,
     val indonesian: String,
@@ -13,7 +10,6 @@ data class SeedVocabulary(
     val difficulty: Int = 1
 )
 
-@Serializable
 data class SeedLesson(
     val title: String,
     val description: String,

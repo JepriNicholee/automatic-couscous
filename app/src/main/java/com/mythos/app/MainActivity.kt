@@ -28,9 +28,7 @@ class MainActivity : ComponentActivity() {
 
     private fun initData() {
         CoroutineScope(Dispatchers.IO).launch {
-            repository.refreshVocabulary()
-            repository.refreshLessons()
-            repository.refreshProgress()
+            repository.seedDataIfNeeded()
         }
     }
 }
