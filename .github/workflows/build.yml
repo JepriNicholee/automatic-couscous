@@ -23,9 +23,6 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      - name: Generate Gradle Wrapper
-        run: ./gradlew wrapper
-
       - name: Build Debug APK
         run: gradle assembleDebug
 
