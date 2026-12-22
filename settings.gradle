@@ -1,5 +1,3 @@
-rootProject.name = "EnglishLearn"
-
 pluginManagement {
     repositories {
         google()
@@ -10,4 +8,5 @@ pluginManagement {
     }
 }
 
+rootProject.name = "EnglishLearn"
 include ':app'
